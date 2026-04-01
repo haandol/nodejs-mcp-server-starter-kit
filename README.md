@@ -60,7 +60,7 @@ MCP는 AI 모델과 외부 시스템 간의 표준화된 통신 프로토콜입�
 
 Claude Code 등 편한 LLM 을 활용하여 요구사항 정리문서를 작성하여 `PRD.md` 에 추가
 
-> PRD 를 작성해본 적 없다면, [ALPS Writer](https://github.com/haandol/alps-writer) 활용 추천
+> PRD 를 작성해본 적 없다면, [ALPS Writer MCP](https://github.com/haandol/alps-writer-mcp) 활용 추천
 
 ### 2단계: Tool Specification 작성
 
