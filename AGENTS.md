@@ -32,7 +32,7 @@ A starter kit for building **Model Context Protocol (MCP) servers** with Node.js
 ### Prerequisites
 
 - Node.js 22+
-- npm (or pnpm/yarn)
+- pnpm
 
 ### Installation
 
@@ -42,7 +42,7 @@ git clone <repository-url>
 cd nodejs-mcp-server-starter-kit
 
 # Install dependencies
-npm install
+pnpm install
 
 # Configure environment
 cp env/local.env .env
@@ -62,27 +62,27 @@ Refer to the template files in the `env/` directory:
 
 ```bash
 # STDIO mode (default)
-npm run dev
+pnpm dev
 
 # HTTP mode (for debugging)
-npm run dev:http
+pnpm dev:http
 ```
 
 ### Building for Production
 
 ```bash
 # Build TypeScript to JavaScript
-npm run build
+pnpm build
 
 # Run the built server
-npm start
+pnpm start
 ```
 
 ### Docker
 
 ```bash
 # Build image
-npm run build
+pnpm build
 docker build -t mcp-server .
 
 # Run container
@@ -105,13 +105,13 @@ curl http://localhost:9001/ping
 
 ```bash
 # Run all tests
-npm test
+pnpm test
 
 # Watch mode
-npm run test:watch
+pnpm test:watch
 
 # With coverage
-npm run test:coverage
+pnpm test:coverage
 ```
 
 ### Test Strategy

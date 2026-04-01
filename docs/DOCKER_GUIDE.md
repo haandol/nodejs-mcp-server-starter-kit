@@ -10,14 +10,14 @@
 
 - Docker 설치 (Docker Desktop 또는 Docker Engine)
 - 프로젝트 루트에 `env/dev.env` 파일 존재
-- `npm run build`로 TypeScript 빌드 완료
+- `pnpm build`로 TypeScript 빌드 완료
 
 ## Docker 이미지 빌드
 
 ### 기본 빌드
 
 ```bash
-npm run build
+pnpm build
 docker build -t mcp-server .
 ```
 
@@ -137,7 +137,7 @@ docker rmi mcp-server
 ### 1. 코드 변경 후 재빌드
 
 ```bash
-npm run build
+pnpm build
 docker build -t mcp-server .
 docker stop mcp-server-container
 docker rm mcp-server-container
@@ -198,16 +198,16 @@ docker build --no-cache -t mcp-server .
 ```dockerfile
 FROM node:22-slim AS builder
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json pnpm-lock.yaml ./
+RUN corepack enable pnpm && pnpm install --frozen-lockfile
 COPY tsconfig.json ./
 COPY src/ ./src/
-RUN npm run build
+RUN pnpm build
 
 FROM node:22-slim
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+COPY package.json pnpm-lock.yaml ./
+RUN corepack enable pnpm && pnpm install --frozen-lockfile --prod
 COPY --from=builder /app/dist ./dist/
 ENV NODE_ENV=production
 EXPOSE 9001

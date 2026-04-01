@@ -10,7 +10,7 @@
 git clone <repository-url>
 cd nodejs-mcp-server-starter-kit
 
-npm install
+pnpm install
 ```
 
 ### 2. 환경 설정
@@ -27,10 +27,10 @@ vim .env
 
 ```bash
 # STDIO 모드 (기본)
-npm run dev
+pnpm dev
 
 # HTTP 모드 (서버 환경 테스트)
-npm run dev:http
+pnpm dev:http
 ```
 
 ## 🎯 핵심 개념
@@ -257,7 +257,7 @@ claude
 1. **HTTP 모드로 테스트**
 
    ```bash
-   npm run dev:http
+   pnpm dev:http
    curl http://localhost:9001/ping
    ```
 
@@ -270,7 +270,7 @@ claude
 
 ```bash
 # 빌드
-npm run build
+pnpm build
 
 # 이미지 빌드
 docker build -t mcp-server .
@@ -286,13 +286,13 @@ docker-compose up -d
 
 ```bash
 # 모든 테스트 실행
-npm test
+pnpm test
 
 # 워치 모드
-npm run test:watch
+pnpm test:watch
 
 # 커버리지 포함
-npm run test:coverage
+pnpm test:coverage
 ```
 
 ## AI 도구 활용 팁

@@ -24,10 +24,10 @@
 
 ```bash
 # 테스트 의존성 설치
-npm install -D vitest
+pnpm add -D vitest
 
 # 테스트 실행
-npm test
+pnpm test
 ```
 
 ## 2. 단위 테스트
@@ -299,13 +299,13 @@ describe("Performance", () => {
 
 ```bash
 # 모든 테스트 실행
-npm test
+pnpm test
 
 # 워치 모드
-npm run test:watch
+pnpm test:watch
 
 # 커버리지 포함
-npm run test:coverage
+pnpm test:coverage
 
 # 특정 파일만 실행
 npx vitest run tests/controller.test.ts
@@ -408,16 +408,16 @@ jobs:
           node-version: "22"
 
       - name: Install dependencies
-        run: npm ci
+        run: corepack enable pnpm && pnpm install --frozen-lockfile
 
       - name: Lint
-        run: npm run lint
+        run: pnpm lint
 
       - name: Run tests with coverage
-        run: npm run test:coverage
+        run: pnpm test:coverage
 
       - name: Build
-        run: npm run build
+        run: pnpm build
 ```
 
 ## 관련 문서

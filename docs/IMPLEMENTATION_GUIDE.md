@@ -668,21 +668,21 @@ MCP SDK 기반 서버는 다음과 같이 실행할 수 있습니다:
 
 ```bash
 # 의존성 설치
-npm install
+pnpm install
 
 # 로컬 실행 (STDIO 모드 - 기본)
 cp env/local.env .env
-npm run dev
+pnpm dev
 
 # HTTP 모드로 실행
-npm run dev:http
+pnpm dev:http
 
 # 빌드 및 실행
-npm run build
-npm start
+pnpm build
+pnpm start
 
 # 테스트 실행
-npm test
+pnpm test
 ```
 
 ## 관련 문서

@@ -95,8 +95,8 @@ FROM node:22-slim
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+COPY package.json pnpm-lock.yaml ./
+RUN corepack enable pnpm && pnpm install --frozen-lockfile --prod
 
 COPY dist/ ./dist/
 
@@ -153,7 +153,7 @@ echo "배포 환경: $ENVIRONMENT"
 cp env/${ENVIRONMENT}.env .env
 
 # 빌드
-npm run build
+pnpm build
 
 # Docker 이미지 빌드
 docker build -t mcp-server:latest .
