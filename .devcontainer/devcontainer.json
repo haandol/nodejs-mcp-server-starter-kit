@@ -1,42 +1,42 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/typescript-node
 {
-  "name": "Node.js 22",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
+  "name": "Node.js & TypeScript",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:24-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/aws-cli:1": {},
     "ghcr.io/devcontainers/features/sshd:1": {},
-    "ghcr.io/mikaello/devcontainer-features/modern-shell-utils:2": {}
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/mikaello/devcontainer-features/modern-shell-utils:2": {},
+    "ghcr.io/georgofenbeck/features/lazygit-linuxbinary:1": {}
   },
   "customizations": {
     "vscode": {
       "settings": {
-        "extensions.verifySignature": false,
-        "[typescript]": {
-          "editor.formatOnSave": true,
-          "editor.defaultFormatter": "esbenp.prettier-vscode"
-        },
-        "[json]": {
-          "editor.formatOnSave": true,
-          "editor.defaultFormatter": "esbenp.prettier-vscode"
-        }
+        "extensions.verifySignature": false
       },
       "extensions": [
-        "dbaeumer.vscode-eslint",
+        "Vue.volar",
+        "antfu.vite",
+        "antfu.iconify",
+        "bradlc.vscode-tailwindcss",
         "esbenp.prettier-vscode",
         "usernamehw.errorlens",
-        "mikestead.dotenv",
         "PKief.material-icon-theme",
         "aaron-bond.better-comments",
-        "uloco.theme-bluloco-light",
         "shardulm94.trailing-spaces",
+        "christian-kohler.path-intellisense",
+        "christian-kohler.npm-intellisense",
+        "dbaeumer.vscode-eslint",
         "oderwat.indent-rainbow",
-        "ms-azuretools.vscode-docker",
-        "ClemensPeters.format-json",
-        "mhutchie.git-graph"
+        "mhutchie.git-graph",
+        "ChaitanyaShahare.lazygit"
       ]
     }
   },
   "mounts": [
-    "source=${localEnv:HOME}/.aws,target=/home/node/.aws,type=bind,consistency=cached",
-    "source=${localEnv:HOME}/.ssh,target=/home/node/.ssh,type=bind,consistency=cached"
-  ]
+    "source=${env:HOME}${env:USERPROFILE}/.aws,target=/root/.aws,type=bind",
+    "source=${env:HOME}${env:USERPROFILE}/.ssh,target=/root/.ssh,type=bind"
+  ],
+  "shutdownAction": "none"
 }
